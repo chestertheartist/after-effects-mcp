@@ -1,0 +1,12 @@
+node_modules/
+dist/
+.pnpm-store/
+.DS_Store
+*.log
+.env
+.env.*
+!.env.example
+*.aep
+*.aepx
+*.aet
+*.backup-*

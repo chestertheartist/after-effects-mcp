@@ -1,0 +1,47 @@
+{
+  "name": "after-effects-mcp",
+  "version": "0.8.3",
+  "description": "A local-first MCP server and After Effects companion panel.",
+  "type": "module",
+  "bin": {
+    "after-effects-mcp": "dist/index.js"
+  },
+  "files": [
+    "dist",
+    "after-effects",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "bundle": "node scripts/build-plugin.mjs",
+    "check": "tsc --noEmit",
+    "start": "node dist/index.js",
+    "dev": "tsx watch src/index.ts",
+    "test": "tsx --test src/**/*.test.ts",
+    "smoke": "node test/mcp-smoke.mjs",
+    "live": "node test/mcp-live.mjs",
+    "live:write": "node test/mcp-live.mjs --write",
+    "prepack": "tsc -p tsconfig.json"
+  },
+  "keywords": [
+    "mcp",
+    "after-effects",
+    "adobe",
+    "extendscript"
+  ],
+  "license": "MIT",
+  "dependencies": {
+    "@modelcontextprotocol/server": "^2.0.0",
+    "zod": "^4.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+      "esbuild": "0.28.2",
+    "tsx": "^4.0.0",
+    "typescript": "^5.0.0"
+  }
+}
